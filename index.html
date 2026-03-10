@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weekly Workout Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Weekly Workout Planner</h1>
+        <p class="subtitle">Assign muscle groups or exercises to each day. Warnings appear if you train the same muscle group two days in a row.</p>
+      </div>
+      <div class="header-actions">
+        <button id="resetBtn" class="btn btn-secondary" type="button">Reset week</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Add workout item">
+        <div class="control-row">
+          <label class="field">
+            <span class="label">Day</span>
+            <select id="daySelect"></select>
+          </label>
+
+          <label class="field">
+            <span class="label">Type</span>
+            <select id="typeSelect">
+              <option value="muscle" selected>Muscle group</option>
+              <option value="exercise">Exercise</option>
+            </select>
+          </label>
+
+          <label class="field field-grow" id="muscleField">
+            <span class="label">Muscle group</span>
+            <select id="muscleSelect"></select>
+          </label>
+
+          <label class="field field-grow hidden" id="exerciseField">
+            <span class="label">Exercise</span>
+            <input id="exerciseInput" type="text" placeholder="e.g., Bench press" autocomplete="off" />
+          </label>
+
+          <button id="addBtn" class="btn btn-primary" type="button">Add</button>
+        </div>
+
+        <div class="hint" id="exerciseHint" aria-live="polite"></div>
+      </section>
+
+      <section class="summary" aria-label="Warnings summary">
+        <div class="summary-title">Warnings</div>
+        <div id="warningsSummary" class="summary-body"></div>
+      </section>
+
+      <section class="week" aria-label="Weekly plan">
+        <div id="weekGrid" class="week-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-note">
+        Exercises are mapped to muscle groups using a small built-in list. If an exercise is unknown, it won’t trigger consecutive-day muscle warnings unless you add it as a muscle group.
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="editDialog" class="dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-header">
+        <div class="dialog-title">Edit item</div>
+        <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <input type="hidden" id="editItemId" />
+
+        <label class="field">
+          <span class="label">Type</span>
+          <select id="editTypeSelect">
+            <option value="muscle">Muscle group</option>
+            <option value="exercise">Exercise</option>
+          </select>
+        </label>
+
+        <label class="field" id="editMuscleField">
+          <span class="label">Muscle group</span>
+          <select id="editMuscleSelect"></select>
+        </label>
+
+        <label class="field hidden" id="editExerciseField">
+          <span class="label">Exercise</span>
+          <input id="editExerciseInput" type="text" autocomplete="off" />
+        </label>
+
+        <div class="hint" id="editExerciseHint" aria-live="polite"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="deleteBtn" class="btn btn-danger" value="delete" type="button">Delete</button>
+        <div class="spacer"></div>
+        <button class="btn btn-secondary" value="cancel" type="button" id="cancelEditBtn">Cancel</button>
+        <button class="btn btn-primary" value="save" type="button" id="saveEditBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
